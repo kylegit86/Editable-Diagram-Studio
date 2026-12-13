@@ -1,5 +1,11 @@
 # Editable-Diagram-Studio（可编辑图解工坊）
 
+<p>
+  <img src="https://img.shields.io/badge/语言-简体中文-2563eb?style=flat-square" alt="简体中文" />
+  <a href="./README_EN.md"><img src="https://img.shields.io/badge/Language-English-64748b?style=flat-square" alt="English" /></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-16a34a?style=flat-square" alt="MIT License" /></a>
+</p>
+
 > **将 AI 生成的视觉化解释，与原生可二次编辑的工程交付物统一起来。**
 
 ---

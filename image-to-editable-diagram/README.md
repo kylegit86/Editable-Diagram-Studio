@@ -1,5 +1,11 @@
 # image-to-editable-diagram
 
+<p>
+  <img src="https://img.shields.io/badge/语言-简体中文-2563eb?style=flat-square" alt="简体中文" />
+  <a href="./README_EN.md"><img src="https://img.shields.io/badge/Language-English-64748b?style=flat-square" alt="English" /></a>
+  <a href="../README.md"><img src="https://img.shields.io/badge/⬅_返回总项目-Editable--Diagram--Studio-0f172a?style=flat-square" alt="Back" /></a>
+</p>
+
 把图片版流程图还原成可编辑的 .pptx，外观统一套用主题。思路：模型只做"看图 → 写 spec.json（结构+角色）"，样式、渲染、校验全交给脚本。
 
 ## 目录

@@ -1,5 +1,11 @@
 # text-to-editable-diagram
 
+<p>
+  <img src="https://img.shields.io/badge/语言-简体中文-2563eb?style=flat-square" alt="简体中文" />
+  <a href="./README_EN.md"><img src="https://img.shields.io/badge/Language-English-64748b?style=flat-square" alt="English" /></a>
+  <a href="../README.md"><img src="https://img.shields.io/badge/⬅_返回总项目-Editable--Diagram--Studio-0f172a?style=flat-square" alt="Back" /></a>
+</p>
+
 将 AI 的复杂文字解释、代码架构说明或技术方案对比，自动提炼并排版成**统一组件库风格**的可视化图解，同时导出为多种可二次编辑的本地文件。
 
 它是 **Editable-Diagram-Studio** 的第二个独立子项目，与 `image-to-editable-diagram` 完全解耦、可独立打包分发，且 **100% 共用相同的可视化组件库规范**（`themes/*.json`、`role/tone` 语义体系、MDI `icons/` 图标库）。

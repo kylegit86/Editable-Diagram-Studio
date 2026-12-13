@@ -1,0 +1,173 @@
+{
+ "_说明": "'AI 静态验证工作流' 的标准答案。画布=原图像素尺寸；只写结构、坐标、role 和图标名，样式全部来自主题。图标按含义选（Datasheet→book，Reg List→table，A/D Interface→analog-signal，RTL→file-code），不照抄原图的通用文档图标。",
+ "canvas": {
+  "width": 1261,
+  "height": 1133
+ },
+ "elements": [
+  {
+   "type": "box",
+   "id": "card",
+   "role": "container",
+   "x": 75,
+   "y": 16,
+   "w": 1160,
+   "h": 1104
+  },
+  {
+   "type": "text",
+   "id": "title",
+   "style": "title",
+   "x": 101,
+   "y": 36,
+   "w": 1108,
+   "h": 64,
+   "lines": [
+    "AI 静态验证工作流"
+   ]
+  },
+  {
+   "type": "row",
+   "id": "inputs",
+   "role": "input",
+   "x": 101,
+   "y": 106,
+   "w": 1108,
+   "h": 106,
+   "gap": 8,
+   "items": [
+    {
+     "id": "in_datasheet",
+     "lines": [
+      "Datasheet"
+     ],
+     "icon": "book"
+    },
+    {
+     "id": "in_reglist",
+     "lines": [
+      "Reg List"
+     ],
+     "icon": "table"
+    },
+    {
+     "id": "in_ad",
+     "lines": [
+      "A/D Interface"
+     ],
+     "icon": "analog-signal"
+    },
+    {
+     "id": "in_rtl",
+     "lines": [
+      "RTL"
+     ],
+     "icon": "file-code"
+    }
+   ]
+  },
+  {
+   "type": "arrow",
+   "id": "a1",
+   "from": "inputs",
+   "to": "analyze",
+   "gap": 25
+  },
+  {
+   "type": "box",
+   "id": "analyze",
+   "role": "process",
+   "icon": "ai",
+   "x": 101,
+   "y": 278,
+   "w": 1108,
+   "h": 175,
+   "lines": [
+    "AI 静态分析",
+    "设计要求与 RTL 实现的交叉检查"
+   ]
+  },
+  {
+   "type": "arrow",
+   "id": "a2",
+   "from": "analyze",
+   "to": "checks",
+   "gap": 25
+  },
+  {
+   "type": "row",
+   "id": "checks",
+   "role": "check",
+   "x": 101,
+   "y": 518,
+   "w": 1108,
+   "h": 102,
+   "gap": 12,
+   "items": [
+    {
+     "id": "chk_func",
+     "lines": [
+      "功能一致性",
+      "Spec vs RTL"
+     ]
+    },
+    {
+     "id": "chk_lint",
+     "lines": [
+      "Lint 检查",
+      "RTL Code Review"
+     ]
+    },
+    {
+     "id": "chk_deglitch",
+     "lines": [
+      "Deglitch 检查",
+      "时间、计数、逻辑"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "arrow",
+   "id": "a3",
+   "from": "checks",
+   "to": "report",
+   "gap": 24
+  },
+  {
+   "type": "box",
+   "id": "report",
+   "role": "output",
+   "icon": "doc",
+   "x": 101,
+   "y": 684,
+   "w": 1108,
+   "h": 176,
+   "lines": [
+    "report.md",
+    "检查项 · Spec 依据 · RTL 位置 · 问题描述"
+   ]
+  },
+  {
+   "type": "arrow",
+   "id": "a4",
+   "from": "report",
+   "to": "human",
+   "gap": 24
+  },
+  {
+   "type": "box",
+   "id": "human",
+   "role": "human",
+   "icon": "person",
+   "x": 101,
+   "y": 925,
+   "w": 1108,
+   "h": 167,
+   "lines": [
+    "Human Review",
+    "确认问题、误报及后续处理方式"
+   ]
+  }
+ ]
+}

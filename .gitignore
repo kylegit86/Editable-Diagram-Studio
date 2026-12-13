@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Local test / runtime diagram outputs (keep examples/out/)
+image-to-editable-diagram/out/
+text-to-editable-diagram/out/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*~
+.idea/
+.vscode/

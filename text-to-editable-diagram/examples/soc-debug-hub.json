@@ -1,0 +1,110 @@
+{
+  "title": "SoC 自动化调试与回归中枢",
+  "subtitle": "以统一调度中枢连接激励配置、板级芯片与回归观测（hub 中心辐射版式示例）",
+  "pattern": "hub",
+  "center": "hub_ctrl",
+  "density": "standard",
+  "nodes": [
+    {
+      "id": "in_cases",
+      "role": "card",
+      "tone": "blue",
+      "icon": "code",
+      "lines": ["测试用例集", "Python / Pytest"],
+      "detail": "存放针对 I2C、SPI、UART 及电源管理模块的回归测试脚本，按标签分为冒烟测试与全量夜间回归。"
+    },
+    {
+      "id": "in_regmap",
+      "role": "card",
+      "tone": "blue",
+      "icon": "table",
+      "lines": ["寄存器映射表", "RegMap JSON"],
+      "detail": "由设计规格书自动导出的寄存器地址、位域与默认值定义，供调度中枢统一生成读写激励与期望值校验。"
+    },
+    {
+      "id": "in_cfg",
+      "role": "card",
+      "tone": "neutral",
+      "icon": "config",
+      "lines": ["板级配置档案", "时钟 · 电压约束"],
+      "detail": "记录目标开发板型号、串口映射、供电档位与超时阈值，保证不同工位测试环境配置一致。"
+    },
+    {
+      "id": "hub_ctrl",
+      "role": "process",
+      "tone": "purple",
+      "icon": "agent",
+      "lines": ["统一调试中枢", "命令分发 · 状态汇总", "hub/orchestrator.py"],
+      "detail": "作为整个测试台的核心调度器，负责加载用例与寄存器定义，向硬件板卡下发激励，并实时汇聚波形与覆盖率数据。"
+    },
+    {
+      "id": "out_dut",
+      "role": "card",
+      "tone": "green",
+      "icon": "chip",
+      "lines": ["被测 SoC 板卡", "FPGA / 样片 DUT"],
+      "detail": "通过 USB/JTAG/串口与中枢相连的真实硬件载体，执行固件并反馈总线响应与中断状态。"
+    },
+    {
+      "id": "out_wave",
+      "role": "card",
+      "tone": "orange",
+      "icon": "waveform",
+      "lines": ["波形抓取仪", "逻辑分析 · 时序校验"],
+      "detail": "在关键触发点自动捕获总线时序波形，辅助定位毛刺、建立保持时间异常或协议握手超时。"
+    },
+    {
+      "id": "out_report",
+      "role": "output",
+      "tone": "green",
+      "icon": "coverage",
+      "lines": ["回归质量看板", "通过率 · 覆盖率报告"],
+      "detail": "汇总每轮测试的用例通过率、失败日志切片与寄存器覆盖率，并生成可追溯的归档报告。"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "in_cases",
+      "to": "hub_ctrl",
+      "label": "加载用例",
+      "detail": "按 CLI 参数或 CI 触发条件筛选待执行用例队列。"
+    },
+    {
+      "id": "e2",
+      "from": "in_regmap",
+      "to": "hub_ctrl",
+      "label": "寄存器定义",
+      "detail": "将符号名映射到真实偏移地址，避免测试代码硬编码十六进制地址。"
+    },
+    {
+      "id": "e3",
+      "from": "in_cfg",
+      "to": "hub_ctrl",
+      "label": "环境参数",
+      "detail": "注入串口号、波特率、电源轨参数与重试策略。"
+    },
+    {
+      "id": "e4",
+      "from": "hub_ctrl",
+      "to": "out_dut",
+      "label": "双向交互",
+      "both": true,
+      "detail": "下发控制命令与激励序列，同时接收 DUT 状态字与异常中断回传。"
+    },
+    {
+      "id": "e5",
+      "from": "hub_ctrl",
+      "to": "out_wave",
+      "label": "触发抓波",
+      "detail": "在测试用例进入关键窗口前下发硬件触发条件，失败时自动保存波形片段。"
+    },
+    {
+      "id": "e6",
+      "from": "hub_ctrl",
+      "to": "out_report",
+      "label": "归档输出",
+      "detail": "合并执行日志、波形链接与寄存器覆盖统计，输出最终看板。"
+    }
+  ]
+}

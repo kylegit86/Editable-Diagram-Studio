@@ -1,0 +1,91 @@
+{
+  "title": "RTL 自动化静态检查流程",
+  "subtitle": "无需人工运行完整仿真，提交前即可拦截常见硬件设计缺陷",
+  "pattern": "flow",
+  "direction": "TB",
+  "density": "standard",
+  "stages": [
+    ["in_spec", "in_rtl"],
+    "ai_analyzer",
+    ["chk_lint", "chk_cdc", "chk_reg"],
+    "human_review",
+    "out_report"
+  ],
+  "nodes": [
+    {
+      "id": "in_spec",
+      "role": "card",
+      "tone": "neutral",
+      "icon": "book",
+      "lines": ["设计规格书", "功能与寄存器定义"],
+      "detail": "包含模块功能说明、接口时序约定及 Reg List 表格，作为交叉一致性的基准输入。"
+    },
+    {
+      "id": "in_rtl",
+      "role": "card",
+      "tone": "neutral",
+      "icon": "file-code",
+      "lines": ["RTL 源码", "Verilog / SV"],
+      "detail": "待评审的硬件描述语言源码目录，支持按模块层次递归扫描。"
+    },
+    {
+      "id": "ai_analyzer",
+      "role": "process",
+      "tone": "blue",
+      "icon": "ai",
+      "lines": ["AI 静态语义分析", "规格与代码交叉映射"],
+      "detail": "提取 RTL 中的信号位宽、状态机跳转条件与寄存器偏移地址，并与规格书进行语义对齐。"
+    },
+    {
+      "id": "chk_lint",
+      "role": "card",
+      "tone": "purple",
+      "icon": "search",
+      "lines": ["Lint 规范检查", "位宽 · 锁存器"],
+      "detail": "自动识别隐含锁存器（Latch）、位宽截断、未驱动信号与阻塞/非阻塞赋值混用。"
+    },
+    {
+      "id": "chk_cdc",
+      "role": "card",
+      "tone": "orange",
+      "icon": "clock",
+      "lines": ["CDC 跨时钟域", "同步器 · 格雷码"],
+      "detail": "追踪跨时钟域信号传输路径，核查双触发器同步或异步 FIFO 握手机制是否完备。"
+    },
+    {
+      "id": "chk_reg",
+      "role": "card",
+      "tone": "green",
+      "icon": "table",
+      "lines": ["寄存器一致性", "地址 · 读写属性"],
+      "detail": "逐项比对文档中的寄存器偏移、复位值、RW/RO 权限与 RTL 解码逻辑是否完全吻合。"
+    },
+    {
+      "id": "human_review",
+      "role": "human",
+      "tone": "orange",
+      "icon": "person",
+      "lines": ["工程师复核", "确认告警与豁免项"],
+      "detail": "由设计工程师对存疑告警做最终裁决，标注误报豁免原因或指派修复。"
+    },
+    {
+      "id": "out_report",
+      "role": "output",
+      "tone": "green",
+      "icon": "doc",
+      "lines": ["Sign-off 检查报告", "Markdown / 缺陷清单"],
+      "detail": "输出结构化评审报告与修复追踪列表，作为合入主分支的准入门禁依据。"
+    }
+  ],
+  "edges": [
+    { "id": "e1", "from": "in_spec", "to": "ai_analyzer", "label": "规则提取" },
+    { "id": "e2", "from": "in_rtl", "to": "ai_analyzer", "label": "AST 解析" },
+    { "id": "e3", "from": "ai_analyzer", "to": "chk_lint" },
+    { "id": "e4", "from": "ai_analyzer", "to": "chk_cdc" },
+    { "id": "e5", "from": "ai_analyzer", "to": "chk_reg" },
+    { "id": "e6", "from": "chk_lint", "to": "human_review" },
+    { "id": "e7", "from": "chk_cdc", "to": "human_review" },
+    { "id": "e8", "from": "chk_reg", "to": "human_review" },
+    { "id": "e9", "from": "human_review", "to": "out_report", "label": "确认归档" }
+  ]
+}

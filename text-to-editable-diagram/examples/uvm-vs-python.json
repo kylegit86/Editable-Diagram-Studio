@@ -1,0 +1,80 @@
+{
+  "title": "芯片验证方案对比：UVM 仿真 vs Python 硬件测试台",
+  "subtitle": "从开发成本、运行速度与适用阶段对比两种验证路线",
+  "pattern": "comparison",
+  "density": "standard",
+  "groups": [
+    {
+      "id": "col_uvm",
+      "title": "传统 UVM 软件仿真",
+      "tone": "blue",
+      "icon": "sim",
+      "nodes": ["uvm_env", "uvm_speed", "uvm_cost"]
+    },
+    {
+      "id": "col_py",
+      "title": "Python + MCU 硬件平台",
+      "tone": "green",
+      "icon": "board",
+      "nodes": ["py_env", "py_speed", "py_cost"]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "uvm_env",
+      "role": "card",
+      "tone": "blue",
+      "icon": "code",
+      "lines": ["技术栈与环境", "SystemVerilog + EDA"],
+      "detail": "依赖商业仿真器 License 与完整 UVM 方法学框架，适合芯片流片前的纯 RTL 验证。"
+    },
+    {
+      "id": "uvm_speed",
+      "role": "card",
+      "tone": "blue",
+      "icon": "waveform",
+      "lines": ["调试与运行速度", "波形全可见 · 较慢"],
+      "detail": "可观察内部任意节点波形与覆盖率，但长序列或真实外设联调时仿真耗时高。"
+    },
+    {
+      "id": "uvm_cost",
+      "role": "card",
+      "tone": "blue",
+      "icon": "tune",
+      "lines": ["适用阶段", "流片前回归与覆盖率"],
+      "detail": "擅长受约束随机激励（CRV）与功能覆盖率收敛，确保设计满足流片 Sign-off 标准。"
+    },
+    {
+      "id": "py_env",
+      "role": "card",
+      "tone": "green",
+      "icon": "mcu",
+      "lines": ["技术栈与环境", "Python + RP2040/FPGA"],
+      "detail": "上位机用 Python 编写测试用例，通过 USB 驱动单片机硬件外设直连 FPGA 或样片。"
+    },
+    {
+      "id": "py_speed",
+      "role": "card",
+      "tone": "green",
+      "icon": "digital-signal",
+      "lines": ["调试与运行速度", "毫秒级实测 · 极快"],
+      "detail": "直接跑在真实硬件时钟上，交互式脚本秒级迭代，非常适合接口协议与板级 Bring-up。"
+    },
+    {
+      "id": "py_cost",
+      "role": "card",
+      "tone": "green",
+      "icon": "verified",
+      "lines": ["适用阶段", "原型联调与板级回归"],
+      "detail": "零商业 EDA License 依赖，方便软件和硬件工程师协作复现边界条件。"
+    }
+  ],
+  "summary": {
+    "id": "sum_card",
+    "role": "accent",
+    "tone": "purple",
+    "icon": "review",
+    "lines": ["协同建议：流片前 UVM 保覆盖率，板级联调与产测用 Python 硬件台提效"],
+    "detail": "两者并非非此即彼：在 RTL 阶段以 UVM 保证完备覆盖率，进入 FPGA 原型与样片阶段后引入 Python + MCU 测试平台大幅压缩联调周期。"
+  }
+}

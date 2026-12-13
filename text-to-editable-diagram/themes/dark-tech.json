@@ -1,0 +1,332 @@
+{
+ "name": "深色科技",
+ "description": "深蓝底，青/绿/紫/琥珀区分角色。适合投屏、看板；不适合打印或贴进白底文档。",
+ "canvas_bg": "#0b1220",
+ "font": "Microsoft YaHei",
+ "text": {
+  "title": {
+   "size": 40,
+   "bold": true,
+   "color": "#f1f5f9"
+  },
+  "heading": {
+   "size": 26,
+   "bold": true,
+   "color": "#e2e8f0"
+  },
+  "label": {
+   "size": 24,
+   "bold": false,
+   "color": "#e2e8f0"
+  },
+  "body": {
+   "size": 20,
+   "bold": false,
+   "color": "#e2e8f0"
+  },
+  "caption": {
+   "size": 18,
+   "bold": false,
+   "color": "#94a3b8"
+  }
+ },
+ "arrow": {
+  "color": "#64748b",
+  "width": 1.5
+ },
+ "lines": {
+  "thin": 2,
+  "normal": 4,
+  "thick": 6
+ },
+ "dot_radius": 8,
+ "tones": {
+  "neutral": {
+   "tint": "#16233b",
+   "stroke": "#2a3b5c",
+   "ink": "#94a3b8",
+   "solid": "#334155",
+   "on_solid": "#ffffff",
+   "on_solid_sub": "#cbd5e1"
+  },
+  "blue": {
+   "tint": "#0e2a47",
+   "stroke": "#38bdf8",
+   "ink": "#38bdf8",
+   "solid": "#0369a1",
+   "on_solid": "#ffffff",
+   "on_solid_sub": "#cbd5e1"
+  },
+  "green": {
+   "tint": "#0d2b27",
+   "stroke": "#34d399",
+   "ink": "#34d399",
+   "solid": "#047857",
+   "on_solid": "#ffffff",
+   "on_solid_sub": "#cbd5e1"
+  },
+  "purple": {
+   "tint": "#241b3d",
+   "stroke": "#a78bfa",
+   "ink": "#a78bfa",
+   "solid": "#6d28d9",
+   "on_solid": "#ffffff",
+   "on_solid_sub": "#cbd5e1"
+  },
+  "orange": {
+   "tint": "#2b2412",
+   "stroke": "#fbbf24",
+   "ink": "#fbbf24",
+   "solid": "#b45309",
+   "on_solid": "#ffffff",
+   "on_solid_sub": "#cbd5e1"
+  },
+  "red": {
+   "tint": "#2d1717",
+   "stroke": "#f87171",
+   "ink": "#f87171",
+   "solid": "#b91c1c",
+   "on_solid": "#ffffff",
+   "on_solid_sub": "#cbd5e1"
+  }
+ },
+ "roles": {
+  "container": {
+   "fill": "#0f1a2e",
+   "stroke": "#1f2c47",
+   "stroke_width": 1,
+   "radius": 36
+  },
+  "group": {
+   "stroke_width": 1,
+   "radius": 14,
+   "icon_color": "@ink",
+   "tone": "neutral",
+   "fill": "@tint",
+   "stroke": "none",
+   "icon_size": 22,
+   "icon_gap": 12,
+   "line_gap": 6,
+   "line1": {
+    "size": 26,
+    "bold": true,
+    "color": "#e2e8f0"
+   },
+   "header": {
+    "pad_x": 16,
+    "pad_y": 14,
+    "icon_gap": 12
+   }
+  },
+  "card": {
+   "stroke_width": 1,
+   "radius": 14,
+   "icon_color": "@ink",
+   "tone": "neutral",
+   "fill": "#16233b",
+   "stroke": "@stroke",
+   "icon_size": 26,
+   "icon_gap": 22,
+   "line_gap": 6,
+   "line1": {
+    "size": 20,
+    "bold": true,
+    "color": "#e2e8f0"
+   },
+   "line2": {
+    "size": 18,
+    "bold": false,
+    "color": "@ink"
+   }
+  },
+  "input": {
+   "stroke_width": 1,
+   "radius": 14,
+   "icon_color": "@ink",
+   "tone": "neutral",
+   "fill": "#16233b",
+   "stroke": "@stroke",
+   "icon_size": 26,
+   "icon_gap": 22,
+   "line_gap": 6,
+   "line1": {
+    "size": 20,
+    "bold": true,
+    "color": "#e2e8f0"
+   },
+   "line2": {
+    "size": 18,
+    "bold": false,
+    "color": "@ink"
+   }
+  },
+  "default": {
+   "stroke_width": 1,
+   "radius": 14,
+   "icon_color": "@ink",
+   "tone": "neutral",
+   "fill": "#16233b",
+   "stroke": "@stroke",
+   "icon_size": 26,
+   "icon_gap": 22,
+   "line_gap": 6,
+   "line1": {
+    "size": 20,
+    "bold": true,
+    "color": "#e2e8f0"
+   },
+   "line2": {
+    "size": 18,
+    "bold": false,
+    "color": "@ink"
+   }
+  },
+  "accent": {
+   "stroke_width": 1,
+   "radius": 14,
+   "icon_color": "@ink",
+   "tone": "blue",
+   "fill": "@tint",
+   "stroke": "@stroke",
+   "icon_size": 30,
+   "icon_gap": 26,
+   "line_gap": 10,
+   "line1": {
+    "size": 22,
+    "bold": true,
+    "color": "#e2e8f0"
+   },
+   "line2": {
+    "size": 20,
+    "bold": false,
+    "color": "#94a3b8"
+   }
+  },
+  "process": {
+   "stroke_width": 1,
+   "radius": 14,
+   "icon_color": "@ink",
+   "tone": "blue",
+   "fill": "@tint",
+   "stroke": "@stroke",
+   "icon_size": 34,
+   "icon_gap": 28,
+   "line_gap": 11,
+   "line1": {
+    "size": 22,
+    "bold": true,
+    "color": "#e2e8f0"
+   },
+   "line2": {
+    "size": 20,
+    "bold": false,
+    "color": "#94a3b8"
+   }
+  },
+  "check": {
+   "stroke_width": 1,
+   "radius": 14,
+   "icon_color": "@ink",
+   "tone": "neutral",
+   "fill": "@tint",
+   "stroke": "none",
+   "icon_size": 26,
+   "icon_gap": 22,
+   "line_gap": 12,
+   "line1": {
+    "size": 22,
+    "bold": true,
+    "color": "#e2e8f0"
+   },
+   "line2": {
+    "size": 20,
+    "bold": false,
+    "color": "#94a3b8"
+   }
+  },
+  "plain": {
+   "stroke_width": 1,
+   "radius": 14,
+   "icon_color": "@ink",
+   "tone": "neutral",
+   "fill": "@tint",
+   "stroke": "none",
+   "icon_size": 26,
+   "icon_gap": 22,
+   "line_gap": 12,
+   "line1": {
+    "size": 22,
+    "bold": true,
+    "color": "#e2e8f0"
+   },
+   "line2": {
+    "size": 20,
+    "bold": false,
+    "color": "#94a3b8"
+   }
+  },
+  "output": {
+   "stroke_width": 1,
+   "radius": 14,
+   "icon_color": "@ink",
+   "tone": "green",
+   "fill": "@tint",
+   "stroke": "@stroke",
+   "icon_size": 30,
+   "icon_gap": 28,
+   "line_gap": 12,
+   "line1": {
+    "size": 22,
+    "bold": true,
+    "color": "#e2e8f0"
+   },
+   "line2": {
+    "size": 20,
+    "bold": false,
+    "color": "#94a3b8"
+   }
+  },
+  "human": {
+   "stroke_width": 1,
+   "radius": 14,
+   "icon_color": "@ink",
+   "tone": "orange",
+   "fill": "@tint",
+   "stroke": "@stroke",
+   "icon_size": 30,
+   "icon_gap": 26,
+   "line_gap": 10,
+   "line1": {
+    "size": 22,
+    "bold": true,
+    "color": "#e2e8f0"
+   },
+   "line2": {
+    "size": 20,
+    "bold": false,
+    "color": "#94a3b8"
+   }
+  },
+  "solid": {
+   "stroke_width": 1,
+   "radius": 14,
+   "icon_color": "@on_solid",
+   "tone": "blue",
+   "fill": "@solid",
+   "stroke": "none",
+   "icon_size": 30,
+   "icon_gap": 26,
+   "line_gap": 10,
+   "line1": {
+    "size": 22,
+    "bold": true,
+    "color": "@on_solid"
+   },
+   "line2": {
+    "size": 20,
+    "bold": false,
+    "color": "@on_solid_sub"
+   }
+  }
+ }
+}

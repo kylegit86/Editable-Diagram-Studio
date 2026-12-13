@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>__PAGE_TITLE__ - Editable Diagram Studio</title>
+  <style>
+    :root {
+      --ui-bg: #f5f7fa;
+      --ui-panel: #ffffff;
+      --ui-border: #e2e8f0;
+      --ui-text: #0f172a;
+      --ui-muted: #64748b;
+      --ui-accent: #2563eb;
+      --ui-accent-soft: #eff6ff;
+      --ui-danger: #dc2626;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', system-ui, sans-serif;
+      background: var(--ui-bg);
+      color: var(--ui-text);
+      overflow: hidden;
+    }
+    .app {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 16px;
+      background: var(--ui-panel);
+      border-bottom: 1px solid var(--ui-border);
+      z-index: 20;
+    }
+    .toolbar-left, .toolbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-right: 6px;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--ui-accent-soft);
+      color: var(--ui-accent);
+    }
+    .seg {
+      display: inline-flex;
+      border: 1px solid var(--ui-border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #f8fafc;
+    }
+    .seg button {
+      border: none;
+      background: transparent;
+      padding: 6px 11px;
+      font-size: 12px;
+      cursor: pointer;
+      color: var(--ui-muted);
+      font-weight: 500;
+    }
+    .seg button.active {
+      background: var(--ui-accent);
+      color: #ffffff;
+    }
+    .btn {
+      border: 1px solid var(--ui-border);
+      background: #ffffff;
+      color: var(--ui-text);
+      padding: 6px 10px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn:hover { background: #f1f5f9; }
+    .btn.primary {
+      background: var(--ui-accent);
+      border-color: var(--ui-accent);
+      color: #ffffff;
+    }
+    .btn.primary:hover { opacity: 0.92; }
+    .btn.danger { color: var(--ui-danger); }
+    .btn.active-tool {
+      background: var(--ui-accent-soft);
+      border-color: var(--ui-accent);
+      color: var(--ui-accent);
+    }
+    select, input[type="text"], textarea {
+      font-family: inherit;
+      font-size: 12px;
+      border: 1px solid var(--ui-border);
+      border-radius: 6px;
+      padding: 6px 8px;
+      color: var(--ui-text);
+      background: #ffffff;
+    }
+    .workspace {
+      flex: 1;
+      display: flex;
+      min-height: 0;
+    }
+    .canvas-wrap {
+      flex: 1;
+      position: relative;
+      overflow: auto;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 24px;
+      background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .stage {
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      border-radius: 10px;
+      overflow: hidden;
+      transform-origin: top center;
+      transition: transform 0.1s ease-out;
+      background: #fff;
+    }
+    .stage svg {
+      display: block;
+      user-select: none;
+    }
+    .zoom-bar {
+      position: fixed;
+      bottom: 16px;
+      left: 20px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid var(--ui-border);
+      padding: 4px 6px;
+      border-radius: 8px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+      z-index: 15;
+      font-size: 12px;
+    }
+    .zoom-bar button {
+      border: none;
+      background: transparent;
+      padding: 3px 7px;
+      cursor: pointer;
+      border-radius: 5px;
+      font-size: 12px;
+    }
+    .zoom-bar button:hover { background: #f1f5f9; }
+    .sidebar {
+      width: 340px;
+      background: var(--ui-panel);
+      border-left: 1px solid var(--ui-border);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      padding: 16px;
+      gap: 14px;
+    }
+    .sidebar h3 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .field label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ui-muted);
+    }
+    .row2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .detail-box {
+      padding: 12px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border: 1px solid var(--ui-border);
+      font-size: 13px;
+      line-height: 1.65;
+      white-space: pre-wrap;
+    }
+    .hint {
+      font-size: 12px;
+      color: var(--ui-muted);
+      line-height: 1.6;
+      margin: 0;
+    }
+    .node-hit { cursor: pointer; }
+    .edit-mode .node-hit { cursor: move; }
+    .resize-handle { cursor: nwse-resize; }
+    .toast {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      z-index: 50;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <div class="brand">
+          <span>Editable Diagram Studio</span>
+          <span class="badge" id="mode-badge">阅读讲解</span>
+        </div>
+        <div class="seg" id="mode-seg">
+          <button type="button" data-mode="read" class="active">👁 阅读讲解</button>
+          <button type="button" data-mode="edit">✏️ 微调编辑</button>
+        </div>
+        <select id="theme-select" title="切换视觉主题"></select>
+      </div>
+      <div class="toolbar-right">
+        <span id="edit-actions" style="display:none; gap:6px; align-items:center;">
+          <button type="button" class="btn" id="btn-add-box">+ 卡片</button>
+          <button type="button" class="btn" id="btn-add-arrow">+ 连线</button>
+          <button type="button" class="btn" id="btn-undo" title="Ctrl+Z">↩ 撤销</button>
+          <button type="button" class="btn danger" id="btn-del">🗑 删除</button>
+        </span>
+        <button type="button" class="btn" id="btn-import" title="导入先前导出的 .svg 或 .json 继续编辑">📂 导入 SVG/JSON</button>
+        <input type="file" id="file-input" accept=".svg,.json" style="display:none" />
+        <button type="button" class="btn primary" id="btn-export-svg">⬇ 导出 SVG</button>
+        <button type="button" class="btn" id="btn-save-html" title="将当前修改保存为新的单文件 HTML">💾 保存 HTML</button>
+      </div>
+    </div>
+
+    <div class="workspace" id="workspace">
+      <div class="canvas-wrap" id="canvas-wrap">
+        <div class="stage" id="stage"></div>
+      </div>
+
+      <aside class="sidebar" id="sidebar">
+        <div id="read-panel" style="display:flex; flex-direction:column; gap:12px;">
+          <h3 id="read-title">点击画布中的节点或连线</h3>
+          <p class="hint" id="read-meta">支持点击任意卡片、分组或箭头查看详细文字解释；切换到「✏️ 微调编辑」可直接拖拽排版、双击改字并导出 SVG。</p>
+          <div class="detail-box" id="read-detail" style="display:none;"></div>
+          <div id="read-links" style="display:none; flex-direction:column; gap:6px;">
+            <label style="font-size:11px; font-weight:600; color:var(--ui-muted);">关联链路</label>
+            <div id="read-links-list" style="font-size:12px; line-height:1.6;"></div>
+          </div>
+        </div>
+
+        <div id="edit-panel" style="display:none; flex-direction:column; gap:12px;">
+          <h3>属性微调面板</h3>
+          <p class="hint" id="edit-empty">点击画布上的元素进行选中：可拖拽移动、拖右下角缩放、双击文字快速修改。</p>
+          <div id="edit-form" style="display:none; flex-direction:column; gap:10px;">
+            <div class="field" id="f-lines-wrap">
+              <label>显示文字（每行一条，第1行为标题）</label>
+              <textarea id="inp-lines" rows="3"></textarea>
+            </div>
+            <div class="field" id="f-label-wrap" style="display:none;">
+              <label>连线标注文字</label>
+              <input type="text" id="inp-label" />
+            </div>
+            <div class="row2" id="f-role-tone-wrap">
+              <div class="field">
+                <label>角色 (role)</label>
+                <select id="inp-role">
+                  <option value="card">card 卡片</option>
+                  <option value="accent">accent 突出框</option>
+                  <option value="process">process 核心步骤</option>
+                  <option value="output">output 产物/结果</option>
+                  <option value="human">human 人工环节</option>
+                  <option value="solid">solid 实心强调</option>
+                  <option value="plain">plain 淡色无框</option>
+                  <option value="group">group 分组容器</option>
+                  <option value="container">container 大外框</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>色调 (tone)</label>
+                <select id="inp-tone">
+                  <option value="">默认</option>
+                  <option value="neutral">neutral 灰</option>
+                  <option value="blue">blue 蓝</option>
+                  <option value="green">green 绿</option>
+                  <option value="purple">purple 紫</option>
+                  <option value="orange">orange 橙</option>
+                  <option value="red">red 红</option>
+                </select>
+              </div>
+            </div>
+            <div class="field" id="f-icon-wrap">
+              <label>图标 (icon)</label>
+              <select id="inp-icon"></select>
+            </div>
+            <div id="f-arrow-opts" style="display:none; flex-direction:column; gap:8px;">
+              <div class="row2">
+                <div class="field">
+                  <label>走线风格</label>
+                  <select id="inp-routing">
+                    <option value="straight">straight 直线</option>
+                    <option value="elbow">elbow 正交折线</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>方向/虚线</label>
+                  <div style="display:flex; gap:10px; padding-top:6px; font-size:12px;">
+                    <label style="display:flex; align-items:center; gap:4px; color:var(--ui-text);"><input type="checkbox" id="inp-both" />双向</label>
+                    <label style="display:flex; align-items:center; gap:4px; color:var(--ui-text);"><input type="checkbox" id="inp-dashed" />虚线</label>
+                  </div>
+                </div>
+              </div>
+              <div class="row2">
+                <div class="field">
+                  <label>起点边 (from_side)</label>
+                  <select id="inp-from-side">
+                    <option value="">自动</option>
+                    <option value="top">top</option>
+                    <option value="bottom">bottom</option>
+                    <option value="left">left</option>
+                    <option value="right">right</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>终点边 (to_side)</label>
+                  <select id="inp-to-side">
+                    <option value="">自动</option>
+                    <option value="top">top</option>
+                    <option value="bottom">bottom</option>
+                    <option value="left">left</option>
+                    <option value="right">right</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div class="field">
+              <label>详细解释 (detail，阅读模式点击展示)</label>
+              <textarea id="inp-detail" rows="4" placeholder="可填写该模块或连线的详细背景说明..."></textarea>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div class="zoom-bar">
+    <button type="button" id="zoom-out">－</button>
+    <span id="zoom-val" style="min-width:42px; text-align:center;">100%</span>
+    <button type="button" id="zoom-in">＋</button>
+    <button type="button" id="zoom-fit">适应</button>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script id="boot-data" type="application/json">__BOOT_DATA__</script>
+  <script>
+    (function () {
+      const boot = JSON.parse(document.getElementById("boot-data").textContent);
+      let spec = boot.spec;
+      const THEMES = boot.themes;
+      const ICONS = boot.icons;
+      let currentThemeName = boot.themeName || "clean-light";
+      let mode = "read";
+      let selectedId = null;
+      let linkingFromId = null;
+      let zoom = 1;
+      const undoStack = [];
+
+      const DENSITY = { compact: 0.9, standard: 1.0, loose: 1.1 };
+      const OPP = { top: "bottom", bottom: "top", left: "right", right: "left" };
+
+      const stage = document.getElementById("stage");
+      const wrap = document.getElementById("canvas-wrap");
+      const themeSel = document.getElementById("theme-select");
+      const toastEl = document.getElementById("toast");
+
+      function toast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toast._t);
+        toast._t = setTimeout(() => toastEl.classList.remove("show"), 2200);
+      }
+
+      function pushUndo() {
+        undoStack.push(JSON.stringify(spec));
+        if (undoStack.length > 40) undoStack.shift();
+      }
+
+      function undo() {
+        if (!undoStack.length) {
+          toast("没有可撤销的步骤");
+          return;
+        }
+        spec = JSON.parse(undoStack.pop());
+        selectedId = null;
+        renderAll();
+        toast("已撤销上一步");
+      }
+
+      // 初始化下拉菜单（先清空以防从保存的 HTML 副本重新打开时重复）
+      themeSel.innerHTML = "";
+      Object.keys(THEMES).forEach((k) => {
+        const opt = document.createElement("option");
+        opt.value = k;
+        opt.textContent = `${k} · ${THEMES[k].name || k}`;
+        themeSel.appendChild(opt);
+      });
+      themeSel.value = currentThemeName;
+
+      const iconSel = document.getElementById("inp-icon");
+      iconSel.innerHTML = "";
+      const emptyIcon = document.createElement("option");
+      emptyIcon.value = "";
+      emptyIcon.textContent = "(无图标)";
+      iconSel.appendChild(emptyIcon);
+      Object.keys(ICONS).forEach((k) => {
+        const opt = document.createElement("option");
+        opt.value = k;
+        opt.textContent = `${k} · ${ICONS[k].zh || ""}`;
+        iconSel.appendChild(opt);
+      });
+
+      function escXml(s) {
+        return String(s)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function resolveColor(val, toneObj) {
+        if (typeof val === "string" && val.startsWith("@")) {
+          return toneObj[val.slice(1)] || "#1a1a1a";
+        }
+        return val;
+      }
+
+      function textWidth(txt, size) {
+        let w = 0;
+        for (const ch of String(txt)) {
+          w += size * (ch.charCodeAt(0) >= 0x2e80 ? 1.0 : 0.56);
+        }
+        return w;
+      }
+
+      function computeLayout(el, T, sc) {
+        const isBox = el.type === "box";
+        const R = isBox ? (T.roles[el.role || "card"] || T.roles.card) : null;
+        const toneName = el.tone || (R && R.tone) || "neutral";
+        const tn = T.tones[toneName] || T.tones.neutral;
+        const rawLines = el.lines || [];
+        let lines = [];
+
+        if (isBox) {
+          const l1 = R.line1 || T.text.body;
+          const l2 = R.line2 || l1;
+          lines = rawLines.map((t, idx) => {
+            const st = idx === 0 ? l1 : l2;
+            return {
+              text: String(t),
+              size: Math.max(8, Math.round(st.size * sc)),
+              bold: Boolean(st.bold),
+              color: resolveColor(st.color, tn),
+            };
+          });
+        } else {
+          const st = T.text[el.style || "body"] || T.text.body;
+          lines = rawLines.map((t) => ({
+            text: String(t),
+            size: Math.max(8, Math.round(st.size * sc)),
+            bold: Boolean(st.bold),
+            color: st.color,
+          }));
+        }
+
+        const lineGap = (isBox ? (R.line_gap ?? 10) : (T.text[el.style || "body"]?.line_gap ?? 6)) * sc;
+        const lh = lines.map((l) => l.size * 1.3);
+        const th = lh.reduce((a, b) => a + b, 0) + lineGap * Math.max(lines.length - 1, 0);
+
+        if (isBox && R.header) {
+          const hd = {
+            pad_x: R.header.pad_x * sc,
+            pad_y: R.header.pad_y * sc,
+            icon_gap: R.header.icon_gap * sc,
+          };
+          const iconSize = el.icon ? (R.icon_size || 22) * sc : 0;
+          const l0 = lh[0] || 0;
+          return {
+            lines, lh, lineGap,
+            iconSize,
+            iconX: hd.pad_x + iconSize / 2,
+            iconY: hd.pad_y + (l0 - iconSize) / 2,
+            textX: hd.pad_x + (iconSize ? iconSize + hd.icon_gap : 0),
+            textY: hd.pad_y,
+            align: "left",
+            R, tn,
+          };
+        }
+
+        const iconSize = (isBox && el.icon) ? (R.icon_size || 28) * sc : 0;
+        const iconGap = (isBox && el.icon && lines.length) ? (R.icon_gap || 22) * sc : 0;
+        const ih = iconSize ? iconSize + iconGap : 0;
+        const y0 = (el.h - (ih + th)) / 2;
+        return {
+          lines, lh, lineGap,
+          iconSize,
+          iconX: el.w / 2,
+          iconY: y0,
+          textX: 6,
+          textY: y0 + ih,
+          align: el.align || "center",
+          R, tn,
+        };
+      }
+
+      function boxMap() {
+        const m = {};
+        for (const e of spec.elements) {
+          if (e.type === "box" || e.type === "text") m[e.id] = e;
+        }
+        return m;
+      }
+
+      function boxAnchor(b, side) {
+        if (side === "top") return [b.x + b.w / 2, b.y];
+        if (side === "bottom") return [b.x + b.w / 2, b.y + b.h];
+        if (side === "left") return [b.x, b.y + b.h / 2];
+        return [b.x + b.w, b.y + b.h / 2];
+      }
+
+      function arrowGeometry(a, by) {
+        const fb = Array.isArray(a.from) ? { x: a.from[0], y: a.from[1], w: 0, h: 0 } : by[a.from];
+        const tb = Array.isArray(a.to) ? { x: a.to[0], y: a.to[1], w: 0, h: 0 } : by[a.to];
+        if (!fb || !tb) return null;
+        const dx = (tb.x + tb.w / 2) - (fb.x + fb.w / 2);
+        const dy = (tb.y + tb.h / 2) - (fb.y + fb.h / 2);
+        const sf = a.from_side || (Math.abs(dy) >= Math.abs(dx) ? (dy >= 0 ? "bottom" : "top") : (dx >= 0 ? "right" : "left"));
+        const st = a.to_side || OPP[sf];
+        let p1 = boxAnchor(fb, sf);
+        let p2 = boxAnchor(tb, st);
+        const gap = a.gap || 0;
+        const L = Math.hypot(p2[0] - p1[0], p2[1] - p1[1]);
+        if (gap > 0 && L > 2 * gap) {
+          const ux = (p2[0] - p1[0]) / L;
+          const uy = (p2[1] - p1[1]) / L;
+          p1 = [p1[0] + ux * gap, p1[1] + uy * gap];
+          p2 = [p2[0] - ux * gap, p2[1] - uy * gap];
+        }
+
+        let pts = [p1, p2];
+        if (a.routing === "elbow" && Math.abs(p1[0] - p2[0]) > 4 && Math.abs(p1[1] - p2[1]) > 4) {
+          if (sf === "bottom" && (st === "left" || st === "right")) {
+            if (p2[1] >= p1[1] + 36) {
+              pts = [p1, [p1[0], p2[1]], p2];
+            } else {
+              const ry = Math.max(p1[1], p2[1]) + 38;
+              const rx = st === "left" ? p2[0] - 26 : p2[0] + 26;
+              pts = [p1, [p1[0], ry], [rx, ry], [rx, p2[1]], p2];
+            }
+          } else if (sf === "top" && (st === "left" || st === "right")) {
+            if (p1[1] >= p2[1] + 36) {
+              pts = [p1, [p1[0], p2[1]], p2];
+            } else {
+              const ry = Math.min(p1[1], p2[1]) - 38;
+              const rx = st === "left" ? p2[0] - 26 : p2[0] + 26;
+              pts = [p1, [p1[0], ry], [rx, ry], [rx, p2[1]], p2];
+            }
+          } else if ((sf === "left" || sf === "right") && (st === "top" || st === "bottom")) {
+            pts = [p1, [p2[0], p1[1]], p2];
+          } else if (sf === "left" || sf === "right") {
+            const mx = (p1[0] + p2[0]) / 2;
+            pts = [p1, [mx, p1[1]], [mx, p2[1]], p2];
+          } else {
+            const my = (p1[1] + p2[1]) / 2;
+            pts = [p1, [p1[0], my], [p2[0], my], p2];
+          }
+        }
+        return { pts, sf, st };
+      }
+
+      function pathMidpoint(pts) {
+        if (pts.length <= 2) {
+          return [(pts[0][0] + pts[pts.length - 1][0]) / 2, (pts[0][1] + pts[pts.length - 1][1]) / 2];
+        }
+        let bestI = 0, bestLen = -1;
+        for (let i = 0; i < pts.length - 1; i++) {
+          const d = Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]);
+          if (d > bestLen) { bestLen = d; bestI = i; }
+        }
+        return [(pts[bestI][0] + pts[bestI + 1][0]) / 2, (pts[bestI][1] + pts[bestI + 1][1]) / 2];
+      }
+
+      function bgAtPoint(x, y, T) {
+        let bg = T.canvas_bg;
+        for (const el of spec.elements) {
+          if (el.type === "box" && el.x <= x && x <= el.x + el.w && el.y <= y && y <= el.y + el.h) {
+            const R = T.roles[el.role || "card"] || T.roles.card;
+            const tn = T.tones[el.tone || R.tone || "neutral"] || T.tones.neutral;
+            const fl = resolveColor(R.fill, tn);
+            if (fl && fl !== "none") bg = fl;
+          }
+        }
+        return bg;
+      }
+
+      function buildSvgString(includeMetadata, interactive) {
+        const T = THEMES[currentThemeName] || Object.values(THEMES)[0];
+        const W = spec.canvas.width;
+        const H = spec.canvas.height;
+        const sc = DENSITY[spec.canvas.density || "standard"] || 1.0;
+        const by = boxMap();
+        const fontFam = `'${T.font || "Microsoft YaHei"}','PingFang SC','Noto Sans CJK SC','Noto Sans SC',sans-serif`;
+
+        const out = [];
+        out.push(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="${escXml(fontFam)}">`);
+        if (includeMetadata) {
+          const payload = JSON.stringify({ theme: currentThemeName, spec }).replace(/\]\]>/g, "]]]]><![CDATA[>");
+          out.push(`<metadata id="editable-diagram-state"><![CDATA[${payload}]]></metadata>`);
+        }
+        out.push(`<rect width="100%" height="100%" fill="${T.canvas_bg}"/>`);
+
+        for (const el of spec.elements) {
+          const isSel = interactive && el.id === selectedId;
+          const isLinkSrc = interactive && el.id === linkingFromId;
+
+          if (el.type === "arrow") {
+            const ag = arrowGeometry(el, by);
+            if (!ag) continue;
+            const { pts } = ag;
+            const col = el.tone && T.tones[el.tone] ? T.tones[el.tone].stroke : T.arrow.color;
+            const w = T.arrow.width || 1.5;
+            const dash = el.dashed ? ' stroke-dasharray="6 4"' : "";
+
+            // 起点和终点箭头朝向
+            const p0 = pts[0], p1 = pts[1];
+            const pn1 = pts[pts.length - 2], pn = pts[pts.length - 1];
+            const angEnd = Math.atan2(pn[1] - pn1[1], pn[0] - pn1[0]);
+            const hx = pn[0] - 9 * Math.cos(angEnd), hy = pn[1] - 9 * Math.sin(angEnd);
+            const nx = -Math.sin(angEnd) * 4.5, ny = Math.cos(angEnd) * 4.5;
+
+            const drawPts = pts.map((p) => [...p]);
+            drawPts[drawPts.length - 1] = [hx, hy];
+            let startTri = "";
+            if (el.both) {
+              const angStart = Math.atan2(p1[1] - p0[1], p1[0] - p0[0]);
+              const sx = p0[0] + 9 * Math.cos(angStart), sy = p0[1] + 9 * Math.sin(angStart);
+              const snx = -Math.sin(angStart) * 4.5, sny = Math.cos(angStart) * 4.5;
+              drawPts[0] = [sx, sy];
+              startTri = `<path d="M${p0[0].toFixed(1)},${p0[1].toFixed(1)} L${(sx + snx).toFixed(1)},${(sy + sny).toFixed(1)} L${(sx - snx).toFixed(1)},${(sy - sny).toFixed(1)} z" fill="${col}"/>`;
+            }
+
+            const dPath = drawPts.map((p, idx) => `${idx === 0 ? "M" : "L"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ");
+            const cls = interactive ? ` class="node-hit" data-id="${escXml(el.id)}"` : "";
+            out.push(`<g${cls}>`);
+            if (interactive) {
+              out.push(`<path d="${dPath}" fill="none" stroke="transparent" stroke-width="14"/>`);
+            }
+            if (isSel) {
+              out.push(`<path d="${dPath}" fill="none" stroke="#2563eb" stroke-width="${w + 4}" opacity="0.28"/>`);
+            }
+            out.push(startTri);
+            out.push(`<path d="${dPath}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round"${dash}/>`);
+            out.push(`<path d="M${pn[0].toFixed(1)},${pn[1].toFixed(1)} L${(hx + nx).toFixed(1)},${(hy + ny).toFixed(1)} L${(hx - nx).toFixed(1)},${(hy - ny).toFixed(1)} z" fill="${col}"/>`);
+
+            if (el.label) {
+              const [mx, my] = pathMidpoint(pts);
+              const cap = T.text.caption || { size: 18, color: "#666666" };
+              const fsz = Math.max(10, Math.round(cap.size * sc));
+              const lw = textWidth(el.label, fsz) + 14;
+              const lh = fsz * 1.35 + 4;
+              const pillBg = bgAtPoint(mx, my, T);
+              out.push(`<rect x="${(mx - lw / 2).toFixed(1)}" y="${(my - lh / 2).toFixed(1)}" width="${lw.toFixed(1)}" height="${lh.toFixed(1)}" rx="6" fill="${pillBg}" opacity="0.96"/>`);
+              out.push(`<text x="${mx.toFixed(1)}" y="${(my + fsz * 0.35).toFixed(1)}" font-size="${fsz}" font-weight="400" fill="${cap.color}" text-anchor="middle">${escXml(el.label)}</text>`);
+            }
+            out.push(`</g>`);
+            continue;
+          }
+
+          if (el.type === "line") {
+            const tn = T.tones[el.tone || "neutral"] || T.tones.neutral;
+            const lw = (T.lines && T.lines[el.weight || "normal"]) || 4;
+            const dash = el.dashed ? ' stroke-dasharray="8 6"' : "";
+            const ptsStr = (el.points || []).map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ");
+            out.push(`<polyline points="${ptsStr}" fill="none" stroke="${tn.stroke}" stroke-width="${lw}" stroke-linejoin="round"${dash}/>`);
+            continue;
+          }
+
+          if (el.type === "dot") {
+            const tn = T.tones[el.tone || "blue"] || T.tones.blue;
+            out.push(`<circle cx="${el.x}" cy="${el.y}" r="${T.dot_radius || 8}" fill="${tn.stroke}"/>`);
+            continue;
+          }
+
+          // box / text
+          const lay = computeLayout(el, T, sc);
+          const cls = interactive && el.role !== "container" ? ` class="node-hit" data-id="${escXml(el.id)}"` : "";
+          out.push(`<g${cls}>`);
+
+          if (el.type === "box") {
+            const R = lay.R;
+            const fl = resolveColor(R.fill, lay.tn);
+            const sk = resolveColor(R.stroke, lay.tn);
+            const sw = R.stroke_width || 1;
+            const stAttr = sk !== "none" ? ` stroke="${sk}" stroke-width="${sw}"` : "";
+            const shape = el.shape || "round";
+
+            if (shape === "ellipse") {
+              out.push(`<ellipse cx="${el.x + el.w / 2}" cy="${el.y + el.h / 2}" rx="${el.w / 2}" ry="${el.h / 2}" fill="${fl}"${stAttr}/>`);
+            } else if (shape === "diamond") {
+              const p = `${el.x + el.w / 2},${el.y} ${el.x + el.w},${el.y + el.h / 2} ${el.x + el.w / 2},${el.y + el.h} ${el.x},${el.y + el.h / 2}`;
+              out.push(`<polygon points="${p}" fill="${fl}"${stAttr}/>`);
+            } else {
+              const rx = shape === "round" ? Math.min(R.radius || 12, el.w / 2, el.h / 2) : 0;
+              out.push(`<rect x="${el.x}" y="${el.y}" width="${el.w}" height="${el.h}" rx="${rx}" fill="${fl}"${stAttr}/>`);
+            }
+
+            if (el.icon && ICONS[el.icon]) {
+              const ic = ICONS[el.icon];
+              const [x0, y0, x1, y1] = ic.bbox;
+              const k = lay.iconSize / Math.max(x1 - x0, y1 - y0);
+              const ox = (el.x + lay.iconX) - ((x0 + x1) / 2) * k;
+              const oy = (el.y + lay.iconY) + lay.iconSize / 2 - ((y0 + y1) / 2) * k;
+              const icol = resolveColor(R.icon_color || "#555555", lay.tn);
+              out.push(`<g transform="translate(${ox.toFixed(2)},${oy.toFixed(2)}) scale(${k.toFixed(4)})"><path d="${ic.d}" fill="${icol}"/></g>`);
+            }
+          }
+
+          let cy = el.y + lay.textY;
+          lay.lines.forEach((ln, i) => {
+            const mid = cy + lay.lh[i] / 2;
+            cy += lay.lh[i] + lay.lineGap;
+            let anchor = "middle", tx = el.x + el.w / 2;
+            if (lay.align === "left") { anchor = "start"; tx = el.x + lay.textX; }
+            else if (lay.align === "right") { anchor = "end"; tx = el.x + el.w - 6; }
+            out.push(`<text x="${tx.toFixed(1)}" y="${(mid + ln.size * 0.35).toFixed(1)}" font-size="${ln.size}" font-weight="${ln.bold ? 700 : 400}" fill="${ln.color}" text-anchor="${anchor}">${escXml(ln.text)}</text>`);
+          });
+
+          if (isSel || isLinkSrc) {
+            const ringCol = isLinkSrc ? "#16a34a" : "#2563eb";
+            out.push(`<rect x="${el.x - 3}" y="${el.y - 3}" width="${el.w + 6}" height="${el.h + 6}" rx="8" fill="none" stroke="${ringCol}" stroke-width="2" stroke-dasharray="5 3"/>`);
+            if (isSel && mode === "edit") {
+              out.push(`<rect class="resize-handle" data-resize="${escXml(el.id)}" x="${el.x + el.w - 6}" y="${el.y + el.h - 6}" width="12" height="12" rx="3" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>`);
+            }
+          }
+          out.push(`</g>`);
+        }
+        out.push(`</svg>`);
+        return out.join("\n");
+      }
+
+      function renderAll() {
+        stage.innerHTML = buildSvgString(false, true);
+        stage.style.transform = `scale(${zoom})`;
+        document.getElementById("zoom-val").textContent = `${Math.round(zoom * 100)}%`;
+        syncSidebar();
+      }
+
+      function findEl(id) {
+        return spec.elements.find((e) => e.id === id);
+      }
+
+      function syncSidebar() {
+        const isEdit = mode === "edit";
+        document.getElementById("read-panel").style.display = isEdit ? "none" : "flex";
+        document.getElementById("edit-panel").style.display = isEdit ? "flex" : "none";
+        document.getElementById("edit-actions").style.display = isEdit ? "inline-flex" : "none";
+        document.getElementById("mode-badge").textContent = isEdit ? "微调编辑" : "阅读讲解";
+        wrap.classList.toggle("edit-mode", isEdit);
+
+        const el = selectedId ? findEl(selectedId) : null;
+        if (!isEdit) {
+          const titleEl = document.getElementById("read-title");
+          const metaEl = document.getElementById("read-meta");
+          const detEl = document.getElementById("read-detail");
+          const linksEl = document.getElementById("read-links");
+          const linksList = document.getElementById("read-links-list");
+          if (!el) {
+            titleEl.textContent = (spec._meta && spec._meta.title) || "点击画布中的节点或连线";
+            metaEl.textContent = "点击任意卡片、分组或箭头可查看它的详细解释；切换到「✏️ 微调编辑」可直接拖动微调并导出 SVG。";
+            detEl.style.display = "none";
+            linksEl.style.display = "none";
+            return;
+          }
+          if (el.type === "arrow") {
+            titleEl.textContent = `连线：${el.label || el.id}`;
+            metaEl.textContent = `${el.from} → ${el.to}${el.both ? "（双向）" : ""}`;
+          } else {
+            titleEl.textContent = (el.lines && el.lines[0]) || el.id;
+            metaEl.textContent = (el.lines && el.lines.slice(1).join(" · ")) || `组件角色：${el.role || el.type}`;
+          }
+          detEl.style.display = "block";
+          detEl.textContent = el.detail || "（该元素暂无额外详细说明，可在编辑模式下补充 detail 内容。）";
+
+          const relArrows = spec.elements.filter(
+            (x) => x.type === "arrow" && (x.from === el.id || x.to === el.id)
+          );
+          if (relArrows.length) {
+            linksEl.style.display = "flex";
+            linksList.innerHTML = relArrows
+              .map((a) => `<div>• ${escXml(a.from)} → ${escXml(a.to)}${a.label ? `（${escXml(a.label)}）` : ""}</div>`)
+              .join("");
+          } else {
+            linksEl.style.display = "none";
+          }
+          return;
+        }
+
+        // Edit Panel
+        const emptyEl = document.getElementById("edit-empty");
+        const formEl = document.getElementById("edit-form");
+        if (!el) {
+          emptyEl.style.display = "block";
+          formEl.style.display = "none";
+          return;
+        }
+        emptyEl.style.display = "none";
+        formEl.style.display = "flex";
+
+        const isArrow = el.type === "arrow";
+        document.getElementById("f-lines-wrap").style.display = isArrow ? "none" : "flex";
+        document.getElementById("f-role-tone-wrap").style.display = el.type === "box" ? "grid" : "none";
+        document.getElementById("f-icon-wrap").style.display = el.type === "box" ? "flex" : "none";
+        document.getElementById("f-label-wrap").style.display = isArrow ? "flex" : "none";
+        document.getElementById("f-arrow-opts").style.display = isArrow ? "flex" : "none";
+
+        if (!isArrow) {
+          document.getElementById("inp-lines").value = (el.lines || []).join("\n");
+          if (el.type === "box") {
+            document.getElementById("inp-role").value = el.role || "card";
+            document.getElementById("inp-tone").value = el.tone || "";
+            document.getElementById("inp-icon").value = el.icon || "";
+          }
+        } else {
+          document.getElementById("inp-label").value = el.label || "";
+          document.getElementById("inp-routing").value = el.routing || "straight";
+          document.getElementById("inp-both").checked = Boolean(el.both);
+          document.getElementById("inp-dashed").checked = Boolean(el.dashed);
+          document.getElementById("inp-from-side").value = el.from_side || "";
+          document.getElementById("inp-to-side").value = el.to_side || "";
+        }
+        document.getElementById("inp-detail").value = el.detail || "";
+      }
+
+      // 绑定属性输入修改
+      function bindInput(id, evt, handler) {
+        document.getElementById(id).addEventListener(evt, () => {
+          const el = selectedId ? findEl(selectedId) : null;
+          if (!el) return;
+          pushUndo();
+          handler(el, document.getElementById(id));
+          renderAll();
+        });
+      }
+
+      bindInput("inp-lines", "change", (el, inp) => {
+        el.lines = inp.value.split(/\r?\n/).filter((s, idx, arr) => s !== "" || idx < arr.length - 1);
+      });
+      bindInput("inp-label", "change", (el, inp) => {
+        el.label = inp.value.trim() || undefined;
+      });
+      bindInput("inp-role", "change", (el, inp) => {
+        el.role = inp.value;
+      });
+      bindInput("inp-tone", "change", (el, inp) => {
+        if (inp.value) el.tone = inp.value;
+        else delete el.tone;
+      });
+      bindInput("inp-icon", "change", (el, inp) => {
+        if (inp.value) el.icon = inp.value;
+        else delete el.icon;
+      });
+      bindInput("inp-routing", "change", (el, inp) => {
+        el.routing = inp.value;
+      });
+      bindInput("inp-both", "change", (el, inp) => {
+        el.both = inp.checked;
+      });
+      bindInput("inp-dashed", "change", (el, inp) => {
+        el.dashed = inp.checked;
+      });
+      bindInput("inp-from-side", "change", (el, inp) => {
+        if (inp.value) el.from_side = inp.value;
+        else delete el.from_side;
+      });
+      bindInput("inp-to-side", "change", (el, inp) => {
+        if (inp.value) el.to_side = inp.value;
+        else delete el.to_side;
+      });
+      bindInput("inp-detail", "change", (el, inp) => {
+        el.detail = inp.value;
+      });
+
+      // 拖拽移动与缩放
+      let dragState = null;
+
+      stage.addEventListener("mousedown", (e) => {
+        const resizeTarget = e.target.closest("[data-resize]");
+        if (resizeTarget && mode === "edit") {
+          const el = findEl(resizeTarget.dataset.resize);
+          if (!el) return;
+          pushUndo();
+          dragState = {
+            kind: "resize",
+            el,
+            sx: e.clientX,
+            sy: e.clientY,
+            ow: el.w,
+            oh: el.h,
+          };
+          e.preventDefault();
+          return;
+        }
+
+        const hit = e.target.closest("[data-id]");
+        if (!hit) {
+          selectedId = null;
+          linkingFromId = null;
+          document.getElementById("btn-add-arrow").classList.remove("active-tool");
+          renderAll();
+          return;
+        }
+
+        const id = hit.dataset.id;
+        const el = findEl(id);
+        if (!el) return;
+
+        // 连线工具模式
+        if (mode === "edit" && linkingFromId !== null) {
+          if (el.type === "box" && el.id !== linkingFromId) {
+            pushUndo();
+            spec.elements.push({
+              type: "arrow",
+              id: "arrow_" + Date.now().toString(36),
+              from: linkingFromId,
+              to: el.id,
+              routing: "straight",
+            });
+            selectedId = spec.elements[spec.elements.length - 1].id;
+            linkingFromId = null;
+            document.getElementById("btn-add-arrow").classList.remove("active-tool");
+            renderAll();
+            toast("已添加连线");
+          }
+          return;
+        }
+
+        selectedId = id;
+        renderAll();
+
+        if (mode === "edit" && (el.type === "box" || el.type === "text")) {
+          dragState = {
+            kind: "move",
+            el,
+            sx: e.clientX,
+            sy: e.clientY,
+            ox: el.x,
+            oy: el.y,
+            moved: false,
+          };
+        }
+      });
+
+      window.addEventListener("mousemove", (e) => {
+        if (!dragState) return;
+        const dx = Math.round((e.clientX - dragState.sx) / zoom);
+        const dy = Math.round((e.clientY - dragState.sy) / zoom);
+        if (dragState.kind === "move") {
+          if (!dragState.moved && (Math.abs(dx) > 2 || Math.abs(dy) > 2)) {
+            pushUndo();
+            dragState.moved = true;
+          }
+          if (dragState.moved) {
+            dragState.el.x = Math.max(0, dragState.ox + dx);
+            dragState.el.y = Math.max(0, dragState.oy + dy);
+            stage.innerHTML = buildSvgString(false, true);
+          }
+        } else if (dragState.kind === "resize") {
+          dragState.el.w = Math.max(80, dragState.ow + dx);
+          dragState.el.h = Math.max(48, dragState.oh + dy);
+          stage.innerHTML = buildSvgString(false, true);
+        }
+      });
+
+      window.addEventListener("mouseup", () => {
+        if (dragState) {
+          dragState = null;
+          syncSidebar();
+        }
+      });
+
+      // 双击快速编辑文字
+      stage.addEventListener("dblclick", (e) => {
+        if (mode !== "edit") return;
+        const hit = e.target.closest("[data-id]");
+        if (!hit) return;
+        const el = findEl(hit.dataset.id);
+        if (!el) return;
+        if (el.type === "arrow") {
+          const val = prompt("修改连线标注文字：", el.label || "");
+          if (val !== null) {
+            pushUndo();
+            el.label = val.trim() || undefined;
+            renderAll();
+          }
+        } else {
+          const val = prompt("修改节点文字（用 | 分隔多行）：", (el.lines || []).join("|"));
+          if (val !== null) {
+            pushUndo();
+            el.lines = val.split("|").map((s) => s.trim()).filter(Boolean);
+            renderAll();
+          }
+        }
+      });
+
+      // 工具栏按钮事件
+      document.querySelectorAll("#mode-seg button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          mode = btn.dataset.mode;
+          linkingFromId = null;
+          document.getElementById("btn-add-arrow").classList.remove("active-tool");
+          document.querySelectorAll("#mode-seg button").forEach((b) => b.classList.toggle("active", b === btn));
+          renderAll();
+        });
+      });
+
+      themeSel.addEventListener("change", () => {
+        currentThemeName = themeSel.value;
+        renderAll();
+        toast(`已切换主题：${currentThemeName}`);
+      });
+
+      document.getElementById("btn-add-box").addEventListener("click", () => {
+        pushUndo();
+        const id = "card_" + Date.now().toString(36);
+        spec.elements.push({
+          type: "box",
+          id,
+          role: "card",
+          tone: "blue",
+          x: Math.round(spec.canvas.width / 2 - 110),
+          y: Math.round(spec.canvas.height / 2 - 60),
+          w: 220,
+          h: 120,
+          lines: ["新增节点", "双击或右侧修改内容"],
+        });
+        selectedId = id;
+        renderAll();
+        toast("已添加新卡片");
+      });
+
+      document.getElementById("btn-add-arrow").addEventListener("click", () => {
+        if (!selectedId || findEl(selectedId)?.type !== "box") {
+          toast("请先点击选中起点卡片，再点「+ 连线」");
+          return;
+        }
+        linkingFromId = selectedId;
+        document.getElementById("btn-add-arrow").classList.add("active-tool");
+        renderAll();
+        toast("请点击目标卡片完成连线");
+      });
+
+      document.getElementById("btn-undo").addEventListener("click", undo);
+
+      document.getElementById("btn-del").addEventListener("click", () => {
+        if (!selectedId) return;
+        const el = findEl(selectedId);
+        if (!el || el.role === "container") return;
+        pushUndo();
+        spec.elements = spec.elements.filter((e) => e.id !== selectedId && e.from !== selectedId && e.to !== selectedId);
+        selectedId = null;
+        renderAll();
+        toast("已删除选中元素");
+      });
+
+      window.addEventListener("keydown", (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") {
+          if (document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "TEXTAREA") {
+            e.preventDefault();
+            undo();
+          }
+        }
+      });
+
+      // 缩放控制
+      function fitZoom() {
+        const availW = Math.max(300, wrap.clientWidth - 48);
+        const availH = Math.max(240, wrap.clientHeight - 48);
+        zoom = Math.min(1, availW / spec.canvas.width, availH / spec.canvas.height);
+        zoom = Math.max(0.35, Math.round(zoom * 100) / 100);
+        renderAll();
+      }
+      document.getElementById("zoom-in").addEventListener("click", () => { zoom = Math.min(2, +(zoom + 0.1).toFixed(2)); renderAll(); });
+      document.getElementById("zoom-out").addEventListener("click", () => { zoom = Math.max(0.3, +(zoom - 0.1).toFixed(2)); renderAll(); });
+      document.getElementById("zoom-fit").addEventListener("click", fitZoom);
+
+      function downloadText(filename, text, mime) {
+        const blob = new Blob([text], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      }
+
+      // 导出带可恢复元数据的 SVG
+      document.getElementById("btn-export-svg").addEventListener("click", () => {
+        const svgStr = buildSvgString(true, false);
+        downloadText("diagram.svg", svgStr, "image/svg+xml;charset=utf-8");
+        toast("已导出 diagram.svg（内嵌可编辑状态）");
+      });
+
+      // 保存当前编辑结果为新的单文件 HTML
+      document.getElementById("btn-save-html").addEventListener("click", () => {
+        const clone = document.documentElement.cloneNode(true);
+        const cloneBoot = clone.querySelector("#boot-data");
+        const nextBoot = { themeName: currentThemeName, spec, themes: THEMES, icons: ICONS };
+        cloneBoot.textContent = JSON.stringify(nextBoot).replace(/<\/script/gi, "<\\/script");
+        // 重置运行态临时 DOM，保留干净模板
+        const cloneStage = clone.querySelector("#stage");
+        if (cloneStage) cloneStage.innerHTML = "";
+        const htmlStr = "<!DOCTYPE html>\n" + clone.outerHTML;
+        downloadText("diagram_edited.html", htmlStr, "text/html;charset=utf-8");
+        toast("已保存独立可编辑副本 diagram_edited.html");
+      });
+
+      // 导入先前的 SVG（读 metadata）或 spec.json 恢复编辑
+      const fileInp = document.getElementById("file-input");
+      document.getElementById("btn-import").addEventListener("click", () => fileInp.click());
+      fileInp.addEventListener("change", async () => {
+        const f = fileInp.files[0];
+        if (!f) return;
+        const txt = await f.text();
+        try {
+          if (f.name.toLowerCase().endsWith(".svg")) {
+            const doc = new DOMParser().parseFromString(txt, "image/svg+xml");
+            const meta = doc.querySelector("#editable-diagram-state");
+            if (!meta) {
+              toast("该 SVG 不包含 Editable Diagram Studio 元数据");
+              return;
+            }
+            const data = JSON.parse(meta.textContent.trim());
+            pushUndo();
+            spec = data.spec || data;
+            if (data.theme && THEMES[data.theme]) {
+              currentThemeName = data.theme;
+              themeSel.value = currentThemeName;
+            }
+            selectedId = null;
+            renderAll();
+            toast("已从 SVG 无损恢复可编辑状态");
+          } else {
+            const data = JSON.parse(txt);
+            pushUndo();
+            spec = data.spec || data;
+            selectedId = null;
+            renderAll();
+            toast("已导入 JSON 结构");
+          }
+        } catch (err) {
+          toast("导入失败：" + err.message);
+        }
+        fileInp.value = "";
+      });
+
+      fitZoom();
+    })();
+  </script>
+</body>
+</html>

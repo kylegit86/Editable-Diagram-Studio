@@ -1,0 +1,109 @@
+{
+  "title": "示例项目：全栈任务系统架构",
+  "subtitle": "点击任意节点可阅读详细职责与关联代码文件",
+  "pattern": "layered",
+  "direction": "LR",
+  "density": "standard",
+  "groups": [
+    {
+      "id": "grp_access",
+      "title": "接入与网关层",
+      "tone": "blue",
+      "icon": "network",
+      "layout": "row",
+      "nodes": ["c_client", "c_gateway"],
+      "detail": "统一承载外部浏览器请求接入与安全认证防线，避免下游微服务直接暴露在公网。"
+    },
+    {
+      "id": "grp_svc",
+      "title": "业务服务层",
+      "tone": "purple",
+      "icon": "layers",
+      "layout": "col",
+      "nodes": ["c_service"],
+      "detail": "承载核心任务调度、权限校验与缓存双写协调逻辑。"
+    },
+    {
+      "id": "grp_data",
+      "title": "数据存储层",
+      "tone": "green",
+      "icon": "database",
+      "layout": "col",
+      "nodes": ["c_cache", "c_db"],
+      "detail": "通过冷热分离架构兼顾高并发读取响应与强一致事务持久化。"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "c_client",
+      "role": "card",
+      "tone": "blue",
+      "icon": "monitor",
+      "lines": ["Web 前端", "React / Next.js", "apps/web"],
+      "detail": "负责页面交互渲染与表单状态管理，通过统一封装的 API Client（apps/web/src/api.ts）向网关发起带 Bearer Token 的 HTTPS 请求。"
+    },
+    {
+      "id": "c_gateway",
+      "role": "card",
+      "tone": "purple",
+      "icon": "api",
+      "lines": ["API 网关", "JWT 鉴权 · 限流", "services/gateway"],
+      "detail": "系统统一流量入口（services/gateway/middleware/auth.ts）：校验 JWT 签名、执行滑动窗口限流并处理跨域头，通过内部 RPC 转发至任务核心服务。"
+    },
+    {
+      "id": "c_service",
+      "role": "process",
+      "tone": "blue",
+      "icon": "server",
+      "lines": ["任务核心服务", "Node / TypeScript", "services/tasks"],
+      "detail": "核心业务逻辑层（services/tasks/task.service.ts）：处理任务创建、状态流转与权限校验；读取时先查 Redis，未命中再回源 PostgreSQL 并异步回填缓存。"
+    },
+    {
+      "id": "c_cache",
+      "role": "accent",
+      "tone": "orange",
+      "icon": "memory",
+      "lines": ["Redis 缓存", "热点任务 · 会话"],
+      "detail": "存放热点任务列表与用户会话（services/tasks/cache.repo.ts），默认 TTL 5 分钟，显著降低高频列表接口对主库的读取压力。"
+    },
+    {
+      "id": "c_db",
+      "role": "output",
+      "tone": "green",
+      "icon": "database",
+      "lines": ["PostgreSQL 主库", "持久化 · Prisma ORM"],
+      "detail": "主存储引擎（prisma/schema.prisma），负责用户、项目与任务表数据的强一致性落盘与数据库迁移脚本管理。"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "c_client",
+      "to": "c_gateway",
+      "label": "HTTPS",
+      "detail": "浏览器经 TLS 加密通道携带 JWT 访问网关。"
+    },
+    {
+      "id": "e2",
+      "from": "c_gateway",
+      "to": "c_service",
+      "label": "RPC",
+      "detail": "鉴权通过后，网关注入用户上下文并通过内网 RPC 调用核心服务。"
+    },
+    {
+      "id": "e3",
+      "from": "c_service",
+      "to": "c_cache",
+      "label": "读缓存",
+      "both": true,
+      "detail": "Cache-Aside 模式：优先读缓存，命中直接返回；写入或更新时同步淘汰对应键。"
+    },
+    {
+      "id": "e4",
+      "from": "c_service",
+      "to": "c_db",
+      "label": "持久化",
+      "detail": "通过 Prisma 事务写入主库，确保任务状态变更的原子性。"
+    }
+  ]
+}

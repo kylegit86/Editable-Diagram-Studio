@@ -1,0 +1,342 @@
+{
+ "doc": {
+  "mdi": "file-document-outline",
+  "zh": "文档",
+  "tags": "文档 报告 document report md 输出 产物"
+ },
+ "file-code": {
+  "mdi": "file-code-outline",
+  "zh": "源码文件",
+  "tags": "源码 代码文件 RTL verilog systemverilog vhdl source code file"
+ },
+ "table": {
+  "mdi": "file-table-outline",
+  "zh": "表格文件",
+  "tags": "表格 寄存器列表 reg list register map csv excel table"
+ },
+ "book": {
+  "mdi": "book-open-page-variant-outline",
+  "zh": "规格书",
+  "tags": "规格书 数据手册 datasheet spec specification manual 手册"
+ },
+ "checklist": {
+  "mdi": "format-list-checks",
+  "zh": "检查清单",
+  "tags": "检查清单 检查项 checklist items todo 清单"
+ },
+ "review": {
+  "mdi": "clipboard-check-outline",
+  "zh": "评审",
+  "tags": "评审 审核 验收 review sign-off checked 确认"
+ },
+ "folder": {
+  "mdi": "folder-outline",
+  "zh": "文件夹",
+  "tags": "文件夹 目录 项目 folder directory project 工程"
+ },
+ "database": {
+  "mdi": "database-outline",
+  "zh": "数据库",
+  "tags": "数据库 数据 存储 database data storage"
+ },
+ "chip": {
+  "mdi": "chip",
+  "zh": "芯片",
+  "tags": "芯片 集成电路 IC SoC die chip 硬件"
+ },
+ "cpu": {
+  "mdi": "cpu-64-bit",
+  "zh": "处理器",
+  "tags": "处理器 CPU core 内核 processor"
+ },
+ "memory": {
+  "mdi": "memory",
+  "zh": "存储器",
+  "tags": "存储器 内存 memory RAM SRAM ROM 寄存器 register"
+ },
+ "board": {
+  "mdi": "developer-board",
+  "zh": "电路板",
+  "tags": "电路板 板级 开发板 board PCB FPGA 原型"
+ },
+ "floorplan": {
+  "mdi": "floor-plan",
+  "zh": "版图规划",
+  "tags": "版图 布局 布局规划 floorplan layout physical design 物理设计 PnR"
+ },
+ "analog": {
+  "mdi": "resistor",
+  "zh": "模拟电路",
+  "tags": "模拟电路 电阻 analog resistor 器件"
+ },
+ "port": {
+  "mdi": "serial-port",
+  "zh": "接口",
+  "tags": "接口 端口 串口 port interface UART IO pad I2C SPI 总线 bus SDA SCL"
+ },
+ "hierarchy": {
+  "mdi": "sitemap-outline",
+  "zh": "层次结构",
+  "tags": "层次结构 模块层次 hierarchy tree 结构树 sitemap 架构"
+ },
+ "netlist": {
+  "mdi": "graph-outline",
+  "zh": "网表",
+  "tags": "网表 连接关系 netlist graph 节点 connectivity"
+ },
+ "module": {
+  "mdi": "cube-outline",
+  "zh": "模块",
+  "tags": "模块 IP block module IP核 子系统"
+ },
+ "ip": {
+  "mdi": "puzzle-outline",
+  "zh": "集成",
+  "tags": "集成 IP集成 integration 拼接 plugin"
+ },
+ "gate-and": {
+  "mdi": "gate-and",
+  "zh": "与门",
+  "tags": "与门 AND gate 逻辑 组合逻辑 logic"
+ },
+ "gate-or": {
+  "mdi": "gate-or",
+  "zh": "或门",
+  "tags": "或门 OR gate 逻辑 组合逻辑 logic"
+ },
+ "gate-not": {
+  "mdi": "gate-not",
+  "zh": "非门",
+  "tags": "非门 NOT inverter 反相器 逻辑 logic"
+ },
+ "gate-xor": {
+  "mdi": "gate-xor",
+  "zh": "异或门",
+  "tags": "异或门 XOR gate 逻辑 logic"
+ },
+ "gate-nand": {
+  "mdi": "gate-nand",
+  "zh": "与非门",
+  "tags": "与非门 NAND gate 逻辑 logic"
+ },
+ "gate-nor": {
+  "mdi": "gate-nor",
+  "zh": "或非门",
+  "tags": "或非门 NOR gate 逻辑 logic"
+ },
+ "analog-signal": {
+  "mdi": "sine-wave",
+  "zh": "模拟信号",
+  "tags": "模拟信号 正弦波 analog signal sine ADC DAC 模数 数模 A/D"
+ },
+ "digital-signal": {
+  "mdi": "square-wave",
+  "zh": "数字信号",
+  "tags": "数字信号 方波 digital square wave clock 时钟信号 时序"
+ },
+ "waveform": {
+  "mdi": "waveform",
+  "zh": "波形",
+  "tags": "波形 时序图 waveform timing diagram 信号 仿真波形 逻辑分析仪 示波器 analyzer oscilloscope logic analyzer monitor 监视 抓取"
+ },
+ "fsm": {
+  "mdi": "state-machine",
+  "zh": "状态机",
+  "tags": "状态机 FSM state machine 状态 跳转"
+ },
+ "counter": {
+  "mdi": "counter",
+  "zh": "计数器",
+  "tags": "计数器 counter 计数 count"
+ },
+ "clock": {
+  "mdi": "clock-outline",
+  "zh": "时钟",
+  "tags": "时钟 clock 时序 timing 频率 CDC"
+ },
+ "power": {
+  "mdi": "lightning-bolt-outline",
+  "zh": "电源",
+  "tags": "电源 功耗 power 低功耗 UPF 电压 voltage"
+ },
+ "swap": {
+  "mdi": "swap-horizontal",
+  "zh": "双向传输",
+  "tags": "双向 数据交换 交互 swap bidirectional transfer 握手 handshake"
+ },
+ "fork": {
+  "mdi": "call-split",
+  "zh": "分叉",
+  "tags": "分叉 分支 fork split branch 并行 parallel"
+ },
+ "merge": {
+  "mdi": "call-merge",
+  "zh": "合并",
+  "tags": "合并 汇聚 merge join 汇总"
+ },
+ "reset": {
+  "mdi": "restart",
+  "zh": "复位",
+  "tags": "复位 重启 reset restart 初始化"
+ },
+ "loop": {
+  "mdi": "repeat",
+  "zh": "循环",
+  "tags": "循环 迭代 回归 loop repeat regression iteration"
+ },
+ "ai": {
+  "mdi": "creation",
+  "zh": "AI",
+  "tags": "AI 人工智能 智能 sparkles 大模型 LLM 生成"
+ },
+ "agent": {
+  "mdi": "robot-outline",
+  "zh": "智能体",
+  "tags": "智能体 机器人 agent robot 自动化 automation"
+ },
+ "search": {
+  "mdi": "magnify",
+  "zh": "搜索",
+  "tags": "搜索 查找 检索 search find lint 静态检查 扫描 scan"
+ },
+ "bug": {
+  "mdi": "bug-outline",
+  "zh": "缺陷",
+  "tags": "缺陷 bug 问题 issue defect 错误 debug"
+ },
+ "verified": {
+  "mdi": "shield-check-outline",
+  "zh": "验证通过",
+  "tags": "验证 保护 shield verified 安全 sign-off 可靠 assertion"
+ },
+ "pass": {
+  "mdi": "check-circle-outline",
+  "zh": "通过",
+  "tags": "通过 完成 pass ok done success 正确 一致"
+ },
+ "warning": {
+  "mdi": "alert-outline",
+  "zh": "警告",
+  "tags": "警告 风险 warning risk 注意 误报"
+ },
+ "fail": {
+  "mdi": "close-circle-outline",
+  "zh": "失败",
+  "tags": "失败 错误 fail error 不通过 违例 violation"
+ },
+ "config": {
+  "mdi": "cog-outline",
+  "zh": "配置",
+  "tags": "配置 设置 config settings 工具 flow 流程"
+ },
+ "tune": {
+  "mdi": "tune-variant",
+  "zh": "参数调节",
+  "tags": "参数 调节 tune parameter 约束 constraint 优化 optimization"
+ },
+ "sim": {
+  "mdi": "flask-outline",
+  "zh": "仿真",
+  "tags": "仿真 测试 simulation testbench test 实验 UVM 验证环境"
+ },
+ "chart": {
+  "mdi": "chart-bar",
+  "zh": "统计图",
+  "tags": "统计 图表 chart 报表 数据分析 metrics 指标"
+ },
+ "coverage": {
+  "mdi": "chart-pie-outline",
+  "zh": "覆盖率",
+  "tags": "覆盖率 coverage pie 占比 比例"
+ },
+ "tapeout": {
+  "mdi": "flag-checkered",
+  "zh": "流片",
+  "tags": "流片 tapeout 里程碑 milestone 完成 终点 signoff 交付"
+ },
+ "branch": {
+  "mdi": "source-branch",
+  "zh": "版本分支",
+  "tags": "版本 分支 git branch 版本管理 ECO 变更"
+ },
+ "compare": {
+  "mdi": "compare",
+  "zh": "对比",
+  "tags": "对比 比较 compare diff 差异 一致性 consistency 交叉检查"
+ },
+ "link": {
+  "mdi": "link-variant",
+  "zh": "关联",
+  "tags": "关联 追溯 链接 link trace traceability 映射 mapping"
+ },
+ "layers": {
+  "mdi": "layers-outline",
+  "zh": "分层",
+  "tags": "分层 层 layers 堆叠 stack 多层"
+ },
+ "code": {
+  "mdi": "code-braces",
+  "zh": "脚本代码",
+  "tags": "脚本 代码 script code tcl python 编程"
+ },
+ "terminal": {
+  "mdi": "console",
+  "zh": "命令行",
+  "tags": "命令行 终端 terminal console CLI EDA 工具 命令"
+ },
+ "package": {
+  "mdi": "package-variant-closed",
+  "zh": "交付包",
+  "tags": "交付 打包 package release 发布 deliverable"
+ },
+ "person": {
+  "mdi": "account-outline",
+  "zh": "人员",
+  "tags": "人员 用户 人工 person user human engineer 工程师"
+ },
+ "viewer": {
+  "mdi": "eye-outline",
+  "zh": "查看",
+  "tags": "查看 审阅 eye view review 人工审阅 观察"
+ },
+ "monitor": {
+  "mdi": "monitor",
+  "zh": "电脑显示器",
+  "tags": "显示器 电脑 PC 上位机 主机 monitor computer desktop 屏幕"
+ },
+ "laptop": {
+  "mdi": "laptop",
+  "zh": "笔记本",
+  "tags": "笔记本 电脑 laptop PC 上位机 VSCode"
+ },
+ "server": {
+  "mdi": "server-outline",
+  "zh": "服务器",
+  "tags": "服务器 server 主机 后台 服务 云"
+ },
+ "network": {
+  "mdi": "lan",
+  "zh": "网络",
+  "tags": "网络 局域网 network LAN 互联 拓扑"
+ },
+ "usb": {
+  "mdi": "usb",
+  "zh": "USB",
+  "tags": "USB 接口 传输 transport 连接 通信"
+ },
+ "cable": {
+  "mdi": "cable-data",
+  "zh": "数据线",
+  "tags": "数据线 线缆 cable 连接 总线 bus 传输线 USB线"
+ },
+ "api": {
+  "mdi": "api",
+  "zh": "接口 API",
+  "tags": "API 接口 interface 调用 函数 library 库"
+ },
+ "mcu": {
+  "mdi": "memory",
+  "zh": "单片机",
+  "tags": "单片机 MCU 微控制器 microcontroller RP2040 STM32 ESP32 Arduino 嵌入式 embedded 芯片轮廓"
+ }
+}
